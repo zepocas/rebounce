@@ -18,7 +18,7 @@ await run(NamingTests.self, "testCustomDirectory") { await $0.testCustomDirector
 await run(IntegrationTests.self, "testBatchConvertsSineToMonoWav") { try await $0.testBatchConvertsSineToMonoWav() }
 await run(IntegrationTests.self, "testFailureSurfacesStderrAndLeavesNoPartial") { try await $0.testFailureSurfacesStderrAndLeavesNoPartial() }
 await run(ScannerTests.self, "testRecursesSkipsHiddenAndNonAudio") { try $0.testRecursesSkipsHiddenAndNonAudio() }
-await run(ScannerTests.self, "testDefaultsTo48k") { $0.testDefaultsTo48k() }
+await run(ScannerTests.self, "testDefaultsTo48kWav24") { $0.testDefaultsTo48kWav24() }
 
 print(failureCount == 0 ? "\nall checks passed" : "\n\(failureCount) failure(s)")
 exit(failureCount == 0 ? 0 : 1)

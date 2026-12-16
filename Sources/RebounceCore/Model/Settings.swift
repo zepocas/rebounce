@@ -86,7 +86,7 @@ public struct ConversionSettings: Sendable, Equatable {
     public var enginePreference: EnginePreference
 
     public init(
-        format: TargetFormat = .wav16,
+        format: TargetFormat = .wav24,
         sampleRate: SampleRate = .hz48000,
         channels: ChannelMode = .keep,
         outputDirectory: URL? = nil,
