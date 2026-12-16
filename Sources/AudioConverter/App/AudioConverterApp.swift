@@ -7,7 +7,7 @@ struct AudioConverterApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .frame(minWidth: 520, minHeight: 360)
+                .frame(minWidth: 760, minHeight: 380)
         }
         .windowResizability(.contentMinSize)
     }
