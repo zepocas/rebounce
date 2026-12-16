@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 NAME=AudioConverter
 APP="build/$NAME.app"
 
-swift build -c release --arch arm64
+swift build -c release --arch arm64 --product $NAME
 BIN="$(swift build -c release --arch arm64 --show-bin-path)/$NAME"
 
 rm -rf "$APP"

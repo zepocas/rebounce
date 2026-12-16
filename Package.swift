@@ -5,6 +5,16 @@ let package = Package(
     name: "AudioConverter",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "AudioConverter", path: "Sources/AudioConverter"),
+        .target(name: "AudioConverterCore", path: "Sources/AudioConverterCore"),
+        .executableTarget(
+            name: "AudioConverter",
+            dependencies: ["AudioConverterCore"],
+            path: "Sources/AudioConverter"
+        ),
+        .executableTarget(
+            name: "core-checks",
+            dependencies: ["AudioConverterCore"],
+            path: "Sources/CoreChecks"
+        ),
     ]
 )
