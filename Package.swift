@@ -2,18 +2,18 @@
 import PackageDescription
 
 let package = Package(
-    name: "AudioConverter",
+    name: "Rebounce",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "AudioConverterCore", path: "Sources/AudioConverterCore"),
+        .target(name: "RebounceCore", path: "Sources/RebounceCore"),
         .executableTarget(
-            name: "AudioConverter",
-            dependencies: ["AudioConverterCore"],
-            path: "Sources/AudioConverter"
+            name: "Rebounce",
+            dependencies: ["RebounceCore"],
+            path: "Sources/Rebounce"
         ),
         .executableTarget(
-            name: "core-checks",
-            dependencies: ["AudioConverterCore"],
+            name: "rebounce-checks",
+            dependencies: ["RebounceCore"],
             path: "Sources/CoreChecks"
         ),
     ]

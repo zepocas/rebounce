@@ -1,5 +1,5 @@
 import AppKit
-import AudioConverterCore
+import RebounceCore
 import Observation
 
 @MainActor @Observable

@@ -1,4 +1,4 @@
-# Audio Converter
+# Rebounce
 
 Lightweight native macOS batch audio converter. Drop files or folders, pick a preset, convert.
 
@@ -9,8 +9,8 @@ Lightweight native macOS batch audio converter. Drop files or folders, pick a pr
 ## Build
 
 ```sh
-./scripts/bundle.sh --run    # builds build/AudioConverter.app (ad-hoc signed) and opens it
-swift run core-checks        # unit + end-to-end checks for the core library
+./scripts/bundle.sh --run    # builds build/Rebounce.app (ad-hoc signed) and opens it
+swift run rebounce-checks        # unit + end-to-end checks for the core library
 ```
 
 The app is intentionally **not sandboxed**: it spawns `afconvert`/`ffmpeg` and writes beside the source files.

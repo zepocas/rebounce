@@ -1,4 +1,4 @@
-import AudioConverterCore
+import RebounceCore
 import SwiftUI
 
 struct QueueRow: View {

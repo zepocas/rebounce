@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Builds a release binary and wraps it in build/AudioConverter.app (ad-hoc signed).
+# Builds a release binary and wraps it in build/Rebounce.app (ad-hoc signed).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-NAME=AudioConverter
+NAME=Rebounce
 APP="build/$NAME.app"
 
 swift build -c release --arch arm64 --product $NAME

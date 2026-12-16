@@ -1,6 +1,6 @@
 import Foundation
 import Foundation
-@testable import AudioConverterCore
+@testable import RebounceCore
 
 private func request(_ format: TargetFormat, rate: SampleRate = .keep, ch: ChannelMode = .keep) -> ConversionRequest {
     ConversionRequest(

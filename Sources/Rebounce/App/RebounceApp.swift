@@ -1,13 +1,13 @@
 import SwiftUI
 
 @main
-struct AudioConverterApp: App {
+struct RebounceApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     private let store = ConversionStore.shared
 
     var body: some Scene {
         // Window (not WindowGroup) so opening files from the Dock reuses this window.
-        Window("Audio Converter", id: "main") {
+        Window("Rebounce", id: "main") {
             ContentView()
                 .frame(minWidth: 760, minHeight: 380)
         }

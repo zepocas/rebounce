@@ -1,6 +1,6 @@
 import Foundation
 import Foundation
-@testable import AudioConverterCore
+@testable import RebounceCore
 
 /// Runs the real /usr/bin/afconvert and afinfo end to end.
 final class IntegrationTests: XCTestCase {
