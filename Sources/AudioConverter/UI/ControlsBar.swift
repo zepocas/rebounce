@@ -31,6 +31,18 @@ struct ControlsBar: View {
 
             Spacer()
 
+            Menu {
+                Toggle("Auto-clear completed items", isOn: $store.autoClearCompleted)
+                Toggle("Play sound when finished", isOn: $store.playCompletionSound)
+                Toggle("Always use FFmpeg", isOn: ffmpegOnly)
+                    .disabled(!store.router.ffmpegAvailable)
+            } label: {
+                Image(systemName: "gearshape")
+            }
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .help("Options")
+
             Button("Add…") { store.presentAddPanel() }
             Button("Clear") { store.clear() }
                 .disabled(store.jobs.isEmpty || store.isRunning)
@@ -44,5 +56,12 @@ struct ControlsBar: View {
             }
         }
         .padding(10)
+    }
+
+    private var ffmpegOnly: Binding<Bool> {
+        Binding(
+            get: { store.settings.enginePreference == .ffmpeg },
+            set: { store.settings.enginePreference = $0 ? .ffmpeg : .auto }
+        )
     }
 }

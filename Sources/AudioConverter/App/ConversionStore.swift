@@ -17,6 +17,13 @@ final class ConversionStore {
     var settings = ConversionSettings()
     var isDropTargeted = false
     var showCommandPreview = false
+
+    var autoClearCompleted = UserDefaults.standard.bool(forKey: "autoClearCompleted") {
+        didSet { UserDefaults.standard.set(autoClearCompleted, forKey: "autoClearCompleted") }
+    }
+    var playCompletionSound = UserDefaults.standard.object(forKey: "playCompletionSound") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(playCompletionSound, forKey: "playCompletionSound") }
+    }
     private(set) var isRunning = false
     let router = EngineRouter()
     private var runTask: Task<Void, Never>?
@@ -69,9 +76,18 @@ final class ConversionStore {
             await runner.run(items, settings: settings) { id, status in
                 await self.setStatus(id, status)
             }
+            let wasStopped = Task.isCancelled
             isRunning = false
             runTask = nil
+            finishBatch(stopped: wasStopped)
         }
+    }
+
+    private func finishBatch(stopped: Bool) {
+        let anyDone = jobs.contains { if case .done = $0.status { true } else { false } }
+        if playCompletionSound, !stopped, anyDone { NSSound(named: "Glass")?.play() }
+        // Failures stay in the list so their errors remain readable.
+        if autoClearCompleted { jobs.removeAll { if case .done = $0.status { true } else { false } } }
     }
 
     func stop() { runTask?.cancel() }
