@@ -18,6 +18,11 @@ final class AfconvertArgsTests: XCTestCase {
         XCTAssertEqual(args, ["-f", "WAVE", "-d", "LEI24@44100", "-c", "1", "/in/a.mp3", "/out/a.wav"])
     }
 
+    func testHighSampleRates() {
+        XCTAssertEqual(engine.command(for: request(.wav24, rate: .hz96000)).arguments.prefix(4).last, "LEI24@96000")
+        XCTAssertEqual(engine.command(for: request(.wav24, rate: .hz88200)).arguments.prefix(4).last, "LEI24@88200")
+    }
+
     func testAiff16KeepsOriginal() {
         let args = engine.command(for: request(.aiff16)).arguments
         XCTAssertEqual(args, ["-f", "AIFF", "-d", "BEI16", "/in/a.mp3", "/out/a.wav"])

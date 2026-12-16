@@ -1,6 +1,7 @@
 import Foundation
 
 await run(AfconvertArgsTests.self, "testWav24WithRateAndMono") { $0.testWav24WithRateAndMono() }
+await run(AfconvertArgsTests.self, "testHighSampleRates") { $0.testHighSampleRates() }
 await run(AfconvertArgsTests.self, "testAiff16KeepsOriginal") { $0.testAiff16KeepsOriginal() }
 await run(AfconvertArgsTests.self, "testAacSetsBitrate") { $0.testAacSetsBitrate() }
 await run(AfconvertArgsTests.self, "testRejectsMp3OutputAndOgg") { $0.testRejectsMp3OutputAndOgg() }

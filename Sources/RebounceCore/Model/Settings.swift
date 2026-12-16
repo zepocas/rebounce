@@ -30,7 +30,7 @@ public enum TargetFormat: String, CaseIterable, Sendable, Identifiable {
 }
 
 public enum SampleRate: String, CaseIterable, Sendable, Identifiable {
-    case keep, hz44100, hz48000
+    case keep, hz44100, hz48000, hz88200, hz96000
 
     public var id: String { rawValue }
 
@@ -39,6 +39,8 @@ public enum SampleRate: String, CaseIterable, Sendable, Identifiable {
         case .keep: nil
         case .hz44100: 44_100
         case .hz48000: 48_000
+        case .hz88200: 88_200
+        case .hz96000: 96_000
         }
     }
 
@@ -47,6 +49,8 @@ public enum SampleRate: String, CaseIterable, Sendable, Identifiable {
         case .keep: "Keep original"
         case .hz44100: "44.1 kHz"
         case .hz48000: "48 kHz"
+        case .hz88200: "88.2 kHz"
+        case .hz96000: "96 kHz"
         }
     }
 }
