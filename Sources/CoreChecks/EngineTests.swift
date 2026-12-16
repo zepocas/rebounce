@@ -129,7 +129,8 @@ final class ScannerTests: XCTestCase {
         XCTAssertEqual(names.sorted(), ["x.MP3", "y.flac", "z.ogg"])
     }
 
-    func testDefaultsTo48k() {
+    func testDefaultsTo48kWav24() {
         XCTAssertEqual(ConversionSettings().sampleRate, .hz48000)
+        XCTAssertEqual(ConversionSettings().format, .wav24)
     }
 }
